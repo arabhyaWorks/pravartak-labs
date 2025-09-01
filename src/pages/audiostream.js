@@ -61,10 +61,10 @@ export default function AudioStream() {
   };
 
   const dot =
-    status === "playing" ? "bg-green-500 animate-pulse" :
+    status === "playing" ? "bg-green-400 animate-pulse" :
     status === "connecting" ? "bg-yellow-500" :
     status === "error" ? "bg-red-500" :
-    "bg-gray-400";
+    "bg-gray-500";
 
   const statusText =
     status === "playing" ? "Playing" :
@@ -72,49 +72,75 @@ export default function AudioStream() {
     status === "error" ? "Error" : "Idle";
 
   return (
-    // <div 
-    // className={`${geistSans.className} ${geistMono.className} min-h-screen bg-gray-50 dark:bg-gray-900`}
-    // >
- 
-      <main className="max-w-3xl mx-auto p-6">
-        <div className="bg-white dark:bg-gray-800 rounded-lg border border-black/10 dark:border-white/20 p-6">
-          {/* Status */}
-          <div className="flex items-center gap-2 mb-4">
-            <span className={`w-3 h-3 rounded-full ${dot}`} />
-            <span className="font-mono text-sm">{statusText}</span>
-            {msg && <span className="text-xs text-gray-500 dark:text-gray-400 ml-2">{msg}</span>}
+    <main className="max-w-7xl mx-auto p-4">
+      <div className="bg-gray-900/80 backdrop-blur-sm border border-gray-700/50 rounded-lg p-4">
+        {/* Header */}
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2">
+              <div className="w-3 h-3 bg-blue-500 rounded-full animate-pulse"></div>
+              <h2 className="text-lg font-bold text-white">Audio Stream</h2>
+            </div>
+            <div className="flex items-center gap-2 text-sm text-gray-400">
+              <span className={`w-2 h-2 rounded-full ${dot}`} />
+              {statusText}
+            </div>
           </div>
+          {msg && (
+            <div className="px-3 py-1 rounded-full bg-yellow-500/20 border border-yellow-500/50 text-yellow-300 text-sm">
+              {msg}
+            </div>
+          )}
+        </div>
 
-          {/* Player */}
-          <div className="rounded-lg border border-gray-200 dark:border-gray-700 p-4 bg-gray-50 dark:bg-gray-900">
-            {src ? (
-              <audio
-                ref={audioRef}
-                src={src}
-                controls
-                // Autoplay may be blocked by browser policies; controls let the user start it.
-                autoPlay
-                onPlay={() => setStatus("playing")}
-                onPause={() => setStatus("idle")}
-                className="w-full"
-              />
-            ) : (
-              <div className="text-gray-600 dark:text-gray-400">Preparing audio…</div>
-            )}
-            <p className="text-xs text-gray-600 dark:text-gray-400 mt-2">
-              Source: <code className="bg-gray-100 dark:bg-gray-700 px-1 rounded">/api/stream-audio</code>
-            </p>
+        {/* Player */}
+        <div className="bg-black/50 backdrop-blur-sm border border-gray-600 rounded-lg p-4">
+          {src ? (
+            <audio
+              ref={audioRef}
+              src={src}
+              controls
+              // Autoplay may be blocked by browser policies; controls let the user start it.
+              autoPlay
+              onPlay={() => setStatus("playing")}
+              onPause={() => setStatus("idle")}
+              className="w-full"
+              style={{
+                filter: 'invert(1) hue-rotate(180deg)',
+                borderRadius: '8px'
+              }}
+            />
+          ) : (
+            <div className="flex items-center justify-center py-8">
+              <div className="text-center">
+                <div className="w-8 h-8 border-2 border-gray-600 border-t-white rounded-full animate-spin mx-auto mb-2"></div>
+                <div className="text-gray-400">Preparing audio…</div>
+              </div>
+            </div>
+          )}
+          
+          <div className="flex items-center justify-between mt-3">
+            <div className="px-3 py-1 rounded-full bg-black/50 backdrop-blur-sm text-sm">
+              <code className="text-gray-300">/api/stream-audio</code>
+            </div>
             <button
               onClick={handlePlayClick}
-              className="mt-3 px-4 py-2 rounded-lg bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900 hover:opacity-90"
+              className="px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-600 text-white transition-colors text-sm"
             >
               Play / Reconnect
             </button>
           </div>
         </div>
-      </main>
 
-    
-    // </div>
+        {/* Footer Info */}
+        <div className="flex items-center justify-center gap-6 mt-4 text-sm text-gray-400">
+          <div className="flex items-center gap-2">
+            <div className={`w-2 h-2 rounded-full ${status === "playing" ? "bg-green-400 animate-pulse" : "bg-gray-500"}`} />
+            {status === "playing" ? "Audio Streaming" : "Audio Offline"}
+          </div>
+          <div>Pravartak Labs • Live Audio Feed</div>
+        </div>
+      </div>
+    </main>
   );
 }
